@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Daviduk Rich Man</title>
+<style>
+  :root{--accent: #ffd700; --bg-overlay: rgba(0,0,0,0.35);}
+  html,body{height:100%;margin:0;font-family:Inter, Arial, sans-serif;}
+  body{background-image:url('assets/bg.jpg');background-size:cover;background-position:center;display:flex;align-items:center;justify-content:center;color:#fff;}
+  .app{width:360px;height:640px;background:linear-gradient(180deg, rgba(0,0,0,0.25), rgba(0,0,0,0.45));border-radius:20px;box-shadow:0 10px 30px rgba(0,0,0,0.6);position:relative;overflow:hidden;padding:16px;}
+  .topbar{display:flex;justify-content:space-between;align-items:center;}
+  .title{font-weight:700;text-shadow:0 2px 6px rgba(0,0,0,0.6);}
+  .gift{background:var(--bg-overlay);padding:8px 10px;border-radius:10px;cursor:pointer;}
+  .center{display:flex;flex-direction:column;align-items:center;justify-content:center;height:calc(100% - 160px);}
+  #coin{width:220px;cursor:pointer;user-select:none;transition:transform .08s;}
+  #coin:active{transform:scale(.94);}
+  .earn{margin-top:14px;font-size:20px;font-weight:700;text-shadow:0 2px 8px rgba(0,0,0,0.6);}
+  .withdraw{position:absolute;left:50%;transform:translateX(-50%);bottom:18px;background:linear-gradient(90deg,#ffe27a,#ffd24d);color:#000;padding:10px 18px;border-radius:12px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:8px;box-shadow:0 6px 20px rgba(0,0,0,0.4);}
+  /* modal */
+  .modal-back{position:fixed;left:0;top:0;width:100%;height:100%;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,0.5);}
+  .modal{width:320px;background:#fff;color:#000;border-radius:12px;padding:16px;box-shadow:0 10px 30px rgba(0,0,0,0.3);}
+  .modal h3{margin:0 0 8px 0;}
+  .banks{display:flex;gap:10px;}
+  .bank{flex:1;border-radius:8px;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:8px;cursor:pointer;border:1px solid #eee;}
+  .close-btn{margin-top:12px;text-align:right;}
+  .gift-list{font-size:13px;color:#333;margin-top:6px}
+</style>
+</head>
+<body>
+  <div class="app" id="app">
+    <div class="topbar">
+      <div class="gift" id="giftBtn">🎁 Бонусы</div>
+      <div class="title">💎 Daviduk Rich Man</div>
+      <div style="width:36px"></div>
+    </div>
+
+    <div class="center">
+      <img id="coin" src="assets/coin.png" alt="coin" />
+      <div class="earn" id="earn">Заработок: 0</div>
+    </div>
+
+    <div class="withdraw" id="withdrawBtn">💵 Вывод денег</div>
+  </div>
+
+  <div class="modal-back" id="modal">
+    <div class="modal">
+      <h3>Вывод средств</h3>
+      <p>Выбери банк для вывода (демо):</p>
+      <div class="banks">
+        <div class="bank" id="monobank"><img src="assets/monobank.png" width="120" alt="monobank" /></div>
+        <div class="bank" id="privatbank"><img src="assets/privat.png" width="120" alt="privatbank" /></div>
+      </div>
+      <div class="gift-list">
+        Сумма доступна для вывода — игровая. Для примера: перевод не выполняется.
+      </div>
+      <div class="close-btn"><button id="closeModal">Закрыть</button></div>
+    </div>
+  </div>
+
+<script>
+  let count = 0;
+  const coin = document.getElementById('coin');
+  const earn = document.getElementById('earn');
+  const giftBtn = document.getElementById('giftBtn');
+  const withdrawBtn = document.getElementById('withdrawBtn');
+  const modal = document.getElementById('modal');
+  const closeModal = document.getElementById('closeModal');
+
+  coin.addEventListener('click', () => {
+    count++;
+    earn.textContent = "Заработок: " + count;
+    // small pop for milestones
+    if (count === 100 || count === 1000 || count === 100000) {
+      setTimeout(()=>alert("🎉 Бонус за " + count + " нажатий!"), 100);
+    }
+    if (count >= 1000000) {
+      setTimeout(()=>alert("🔥 Поздравляем! 1,000,000 нажатий!"), 100);
+    }
+    // send to Telegram (if running inside WebApp)
+    if (window.Telegram.WebApp) {
+      try {
+        window.Telegram.WebApp.MainButton.setText("Заработок: " + count);
+      } catch(e){/*ignore*/}
+    }
+  });
+
+  giftBtn.addEventListener('click', ()=>{
+    alert("Бонусы: за 100, 1000, 100000 нажатий. Следи за прогрессом!");
+  });
+
+  withdrawBtn.addEventListener('click', ()=>{
+    modal.style.display = 'flex';
+  });
+  closeModal.addEventListener('click', ()=>modal.style.display = 'none');
+
+  // Banks click demo
+  document.getElementById('monobank').addEventListener('click', ()=>alert('Выбрано Monobank (демо)'));
+  document.getElementById('privatbank').addEventListener('click', ()=>alert('Выбрано PrivatBank (демо)'));
+</script>
+</body>
+</html>
